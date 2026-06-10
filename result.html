@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regional Navigation Matrix</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #03080a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            padding: 8rem 2rem 2rem 2rem; /* Added top padding so header doesn't overlap content */
+        }
+
+        /* --- Cleaned & Fixed Header --- */
+        header {
+            position: fixed;
+            z-index: 500;
+            background: rgba(225, 225, 225, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 60px;
+            padding: 14px 30px;
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%); /* Perfectly centers the fixed header */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #00d1d1;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.5s ease;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Fixed Nav: Aligns all items in a single line --- */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem; /* Better control over spacing than heavy margins */
+        }
+
+        nav a {
+            font-size: 1.1rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s ease;
+            border-bottom: 3px solid transparent;
+            padding-bottom: 4px;
+            white-space: nowrap; /* Prevents text from wrapping to a second line */
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #00d1d1;
+            border-bottom: 3px solid #3ffcfc;
+        }
+
+        /* --- Responsive Mobile Viewports --- */
+        @media(max-width: 995px) {
+            header {
+                border-radius: 20px;
+            }
+
+            nav {
+                position: absolute;
+                display: none; /* Consider using JS to toggle 'active' class */
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                top: 100%;
+                right: 0;
+                width: 250px;
+                background: rgba(10, 25, 30, 0.95);
+                backdrop-filter: blur(20px);
+                border: 1px solid #3ffcfc;
+                border-radius: 1rem;
+                padding: 1.5rem;
+                margin-top: 10px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                font-size: 2rem;
+                margin: 1rem 0;
+                width: 100%;
+                font-weight: 500px;
+            }
+
+            nav a:hover,
+            nav a.active {
+                padding-left: 0.5rem;
+                border-bottom: none;
+                border-left: 3px solid #3ffcfc;
+            }
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 5rem 9% 5rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .section-title span {
+            color: #23f7fe;
+            text-shadow: 0 0 15px rgba(35, 247, 254, 0.3);
+        }
+
+        /* --- Grid Layout Container --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            padding: 1rem;
+        }
+
+        /* --- Interactive Glowing Box Component --- */
+        .matrix-box-link {
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            background: linear-gradient(180deg, rgba(10, 25, 30, 0.4) 0%, rgba(5, 15, 20, 0.7) 100%);
+            border: 1px solid rgba(35, 247, 254, 0.15);
+            border-radius: 16px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .matrix-box-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(35, 247, 254, 0.4), transparent);
+            transform: translateX(-100%);
+            transition: none;
+            z-index: 1;
+        }
+
+        .matrix-box-link h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .matrix-box-link .sub-indicator {
+            font-size: 0.65rem;
+            color: rgba(35, 247, 254, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .matrix-box-link:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #23f7fe;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 
+                        0 0 25px rgba(35, 247, 254, 0.25),
+                        inset 0 0 15px rgba(35, 247, 254, 0.1);
+        }
+
+        .matrix-box-link:hover::before {
+            transform: translateX(100%);
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .matrix-box-link:hover h3 {
+            color: #23f7fe;
+            text-shadow: 0 0 12px rgba(35, 247, 254, 0.6);
+        }
+
+        .matrix-box-link:hover .sub-indicator {
+            color: #fff;
+            letter-spacing: 4px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body { padding-top: 7rem; padding-left: 1rem; padding-right: 1rem; }
+            .section-title { font-size: 1.4rem; margin-bottom: 1.5rem; }
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .matrix-box-link { height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo"></a>
+
+        <nav>
+            <a href="fontpage.html" class="active">Home</a>
+            <a href="intro.html">Prologue</a>
+            <a href="objective.html">Objective</a>
+            <a href="mathodology.html">Methodology</a>
+            <a href="classification.html">Classification</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="result.html">Result</a>
+            <a href="conclution.html">Conclusion</a>
+            <a href="team.html">Team</a>
+        </nav>
+    </header>
+
+    <h2 class="section-title">Select Geographic <span>Zone Node</span></h2>
+
+    <div class="grid-container">
+        <a href="KOLKATA_SLIDER.HTML" class="matrix-box-link">
+            <h3>Kolkata</h3>
+            <span class="sub-indicator">Enter Core</span>
+        </a>
+
+        <a href="HOWRAH_SLIDER.HTML" class="matrix-box-link">
+            <h3>Howrah</h3>
+            <span class="sub-indicator">Enter Hub</span>
+        </a>
+
+        <a href="MADHYAM_SLIDE.HTML" class="matrix-box-link">
+            <h3>Madhyamgram</h3>
+            <span class="sub-indicator">Enter District</span>
+        </a>
+
+        <a href="BAEASAT_SLIDER.HTML" class="matrix-box-link">
+            <h3>Barasat</h3>
+            <span class="sub-indicator">Enter Sector</span>
+        </a>
+    </div>
+
+</body>
+</html>

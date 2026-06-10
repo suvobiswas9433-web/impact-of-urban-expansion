@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style></style>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style1.css">
+    <title>our team </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!--aos link css and jd link -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+    background-image: url(fontpage.png);
+     background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+   
+}
+
+header{
+   position: fixed;
+  z-index: 500;
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+  
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+}
+
+.logo{
+    font-size: 3rem;
+    color: #00d1d1;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover{
+    transform: scale(1.1);
+}
+
+nav a{
+    font-size: 1.8rem;
+    color: rgb(4, 232, 213);
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active{
+    color: #00d1d1;
+    border-bottom: 3px solid #3ffcfc;
+}
+
+@media(max-width:995px){
+    nav{
+        position: absolute;
+        display: none;
+        top: 0;
+        right: 0;
+        width: 40%;
+        border-left: 3px solid #3ffcfc;
+        border-bottom: 3px solid #3ffcfc;
+        border-bottom-left-radius: 2rem;
+        padding: 1rem solid;
+        
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    nav a{
+        display: block;
+        font-size: 2rem;
+        margin: 2rem 0;
+    }
+
+    nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.5rem solid #3ffcfc;
+    }
+}
+
+
+
+
+
+
+/*team.css*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+    padding: 0;
+    margin:0;
+    box-sizing: border-box;
+    font-family: Poppins;
+}
+
+.team-section{
+    width: 100%;
+    height: auto;
+    padding: 120px 100px;
+    background: linear-gradient(135deg, #ffffff 0%, #dfe1ec 74%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    top: 170px;
+}
+
+.team-section .heading{
+    font-size: 30px;
+    color:#00d1d1;
+     font-weight: 600;
+     margin-bottom: 3px;
+}
+.team-section p{
+    font-size: 18px;
+    font-weight: 500;
+
+    color: #b1b1b1;
+    
+}
+.team-section .sub-heading{
+    margin-bottom: 130px;
+}
+.container{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-gap: 120px 60px;
+}
+
+.team{
+    padding: 100px 30px 30px 30px;
+    border-radius: 7px;
+    box-shadow: 5px 5px 23px #aaaaaa5d;
+    position: relative;
+}
+
+.team .img{
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 120px 60px 60px 60px;
+    overflow: hidden;
+    box-shadow: 5px 6px 18px #8a8a8aa4;
+}
+.team .img img{
+    width: 100%;
+    height: auto;
+}
+ 
+
+.team .designation {
+    margin-bottom: 9px;
+    font-size: 15px;
+    padding-bottom: 30px;
+    text-align: center;
+}
+.team h1{
+    color:#00d1d1;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 20px;
+}
+
+.team .social_link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.team .social_link li{
+    list-style: none;
+    width:45px ;
+    height: 45px;
+    border: .8px solid #00d1d1;
+    margin: 0 4px;
+    border-radius: 50%;
+    color: #00d1d1;
+    font-size: 22px;
+    display: grid;
+    place-items:center;
+    cursor: pointer;
+}
+.team .social_link li:hover{
+    background-color: #00d1d1;
+    color: #ffffff;
+}
+
+@media only screen and (min-width:810px) and (max-width:1200px){
+    container{
+        display: grid;
+        grid-template-columns: repeat(2,1ft);
+
+    }
+}
+
+@media only screen and (min-width:810px) and (max-width:1200px){
+    container{
+        display: grid;
+        grid-template-columns: repeat(1,1ft);
+        
+    }
+}
+
+</style>
+
+<body>
+ <header>
+        <a href="#" class="logo"></a>
+
+        <nav>
+            <a href="fontpage.html" class="active"> Home</a>
+            <a href="intro.html" >Prologue</a>
+            <a href="objective.html" >Objetive</a>
+            <a href="mathodology.html" >Methodology</a>
+            <a href="classification.html" >Classification</a>
+            <a href="analysis.html" >Analysis</a>
+             <a href="result.html" >Result</a>
+             <a href="conclution.html" >Conclusion</a>
+            <a href="team.html" >Team</a>
+            
+            
+            
+        </nav>
+    </header>
+
+
+ <div class="team-section">
+    <h3 class="heading" data-aos="fade-right" data-aos-duration="1000"> Our Team</h3>
+    <p class="sub-heading" data-aos="fade-left" data-aos-duration="1000"> Our Talented Member Will Ready For Your Service</p>
+
+    <div class="container">
+        <div class="team" data-aos="fade-up" data-aos-duration="1000">
+           <div class="img">
+            <img src="sir.jpg">
+           </div>
+           <h1>Prf. Ratnadeep Roy</h1>
+           <p class="designation">Mentor(HOD)</p>
+      <ul class="social_link">
+            <li><i class="fa-solid fa-envelope"></i></li>
+             <li><i class="fa-brands fa-square-linkedin"></i></i></i></li>
+              <li><i class="fa-brands fa-facebook"></i></li>
+      </ul>
+         </div>
+
+         <div class="team" data-aos="fade-up" data-aos-duration="1000">
+           <div class="img">
+            <img src="subho.jpg">
+           </div>
+           <h1>Subhankar Biswas</h1>
+           <p class="designation">Web Developer</p>
+           <ul class="social_link">
+            <li><i class="fa-solid fa-envelope"></i></li>
+             <li><i class="fa-solid fa-phone"></i></li>
+              <li><i class="fa-brands fa-facebook"></i></li>
+           </ul>
+         </div>
+
+         <div class="team" data-aos="fade-up" data-aos-duration="1000">
+           <div class="img">
+            <img src="pratyusha.jpg">
+           </div>
+           <h1>Pratyusha Nath</h1>
+           <p class="designation">Web mapper & Classifier</p>
+           <ul class="social_link">
+            <li><i class="fa-solid fa-envelope"></i></li>
+             <li><i class="fa-solid fa-phone"></i></li>
+              <li><i class="fa-brands fa-facebook"></i></li>
+           </ul>
+         </div>
+         <div class="team" data-aos="fade-up" data-aos-duration="1000">
+           <div class="img">
+            <img src="koushiki.jpg">
+           </div>
+           <h1>koushiki maiti</h1>
+           <p class="designation">Interpreter</p>
+           <ul class="social_link">
+            <li><i class="fa-solid fa-envelope"></i></li>
+             <li><i class="fa-solid fa-phone"></i></li>
+              <li><i class="fa-brands fa-facebook"></i></li>
+           </ul>
+         </div>
+
+         <div class="team" data-aos="fade-up" data-aos-duration="1000">
+           <div class="img">
+            <img src="sougata.jpg">
+           </div>
+           <h1>Saugata Das</h1>
+           <p class="designation">Classifier</p>
+           <ul class="social_link">
+             <li><i class="fa-solid fa-envelope"></i></li>
+             <li><i class="fa-solid fa-phone"></i></li>
+              <li><i class="fa-brands fa-facebook"></i></li>
+           </ul>
+         </div>
+
+         <div class="team" data-aos="fade-up" data-aos-duration="1000">
+           <div class="img">
+            <img src="samir.png">
+           </div>
+           <h1>Samir Samadar</h1>
+           <p class="designation">Classifier</p>
+           <ul class="social_link">
+             <li><i class="fa-solid fa-envelope"></i></li>
+             <li><i class="fa-solid fa-phone"></i></li>
+              <li><i class="fa-brands fa-facebook"></i></li>
+           </ul>
+         </div>
+    </div>
+ </div>
+
+</body>
+<script>
+  AOS.init();
+</script>
+</html>

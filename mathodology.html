@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci-Fi Neon Flowchart Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            font-size: 62.5%;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #060913;
+            background-image: 
+                radial-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 0),
+                radial-gradient(rgba(255, 0, 195, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 180px 30px 60px 30px;
+            overflow-x: auto;
+        }
+
+        header {
+            position: fixed;
+            z-index: 500;
+            background: rgba(225, 225, 225, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 60px;
+            padding: 14px 30px;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+            width: 80%;
+        }
+
+        .logo {
+            font-size: 3rem;
+            color: #00d1d1;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.5s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+        }
+
+        nav a {
+            font-size: 1.8rem;
+    color: rgb(4, 232, 213);
+    margin-left: 4rem;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border-bottom: 2px solid transparent;
+        }
+
+         nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.1rem solid #3ffcfc;
+    }
+
+
+        /* Outer HUD Glass Container */
+        .hud-panel {
+            background: rgba(10, 15, 30, 0.75);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            padding: 50px 80px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+                        inset 0 0 30px rgba(0, 243, 255, 0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: max-content;
+        }
+
+        /* Decorative HUD Side Code Panels */
+        .hud-panel::before, .hud-panel::after {
+            font-family: monospace;
+            font-size: 11px;
+            color: rgba(0, 243, 255, 0.3);
+            position: absolute;
+            top: 40px;
+            white-space: pre;
+            pointer-events: none;
+            line-height: 1.5;
+        }
+        .hud-panel::before {
+            content: ".body {\n  border-animation: true;\n  glow-radius: 20px;\n  speed: 1.5s;\n}\n\n@keyframes pulse {\n  0% { opacity: 0.3; }\n  100% { opacity: 1; }\n}";
+            left: -180px;
+            text-align: left;
+        }
+        .hud-panel::after {
+            content: "main {\n  width: 25sps;\n  height: 10px;\n}\n\n.border {\n  transition: 150ms;\n  neon: ether;\n}";
+            right: -150px;
+            text-align: left;
+        }
+
+        /* Flowchart Layouts */
+        .flow-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .row-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            position: relative;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        /* --- Global Neon Node Base Styling --- */
+        .node {
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-align: center;
+            border-radius: 8px;
+            position: relative;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+            background: rgba(6, 9, 19, 0.9);
+        }
+
+        /* --- Neon Colors --- */
+        .cyan-glow {
+            border: 2px solid #00f3ff;
+            color: #ffffff;
+            text-shadow: 0 0 45px rgba(0, 243, 255, 0.6);
+            box-shadow: 5px 0 45px rgba(0, 243, 255, 0.15), inset 0 0 10px rgba(0, 243, 255, 0.15);
+        }
+        .cyan-glow:hover {
+            box-shadow: 0 0 45px rgba(0, 243, 255, 0.6), inset 0 0 15px rgba(0, 243, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .magenta-glow {
+            border: 2px solid #ff00c3;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(255, 0, 195, 0.6);
+            box-shadow: 0 0 25px rgba(255, 0, 195, 0.15), inset 0 0 10px rgba(255, 0, 195, 0.15);
+        }
+        .magenta-glow:hover {
+            box-shadow: 0 0 35px rgba(255, 0, 195, 0.6), inset 0 0 15px rgba(255, 0, 195, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .purple-glow {
+            border: 2px solid #9d00ff;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(157, 0, 255, 0.6);
+            box-shadow: 0 0 25px rgba(157, 0, 255, 0.15), inset 0 0 10px rgba(157, 0, 255, 0.15);
+        }
+        .purple-glow:hover {
+            box-shadow: 0 0 55px rgba(157, 0, 255, 0.6), inset 0 0 15px rgba(157, 0, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- Advanced Moving Animated Border Effect --- */
+        .animated-border {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .animated-border::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, #00f3ff, transparent, #ff00c3, transparent);
+            animation: rotateBorder 5s linear infinite;
+            z-index: -1;
+        }
+        .animated-border::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: #0d1326;
+            border-radius: 6px;
+            z-index: -1;
+        }
+
+        @keyframes rotateBorder {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Platform Panel Structures --- */
+        .preprocessing-wrapper, .matrix-tab-wrapper {
+            border: 1px solid rgba(255, 0, 195, 0.4);
+            background: rgba(255, 0, 195, 0.02);
+            box-shadow: 0 0 20px rgba(255, 0, 195, 0.05), inset 0 0 20px rgba(255, 0, 195, 0.05);
+            padding: 24px;
+            border-radius: 12px;
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .matrix-tab-wrapper {
+            border-color: rgba(0, 243, 255, 0.4);
+            background: rgba(0, 243, 255, 0.02);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.05);
+        }
+
+        .sub-steps-row {
+            display: flex;
+            gap: 15px;
+            position: relative;
+        }
+
+        /* --- Direct Link Rows Style --- */
+        .matrix-links-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .excel-direct-link, .scatter-html-link {
+            background: rgba(6, 9, 19, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            color: #8ae4ff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .excel-direct-link:hover {
+            background: #00f3ff;
+            color: #060913;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Distinct styling variant for the custom HTML scatter dashboards */
+        .scatter-html-link {
+            border-color: rgba(157, 0, 255, 0.5);
+            color: #dcafff;
+        }
+
+        .scatter-html-link:hover {
+            background: #9d00ff;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(157, 0, 255, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* --- Graphics & Connectors --- */
+        .stack-graphic {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-left: 10px;
+            opacity: 0.7;
+        }
+        .layer-shape {
+            width: 24px;
+            height: 14px;
+            border: 1px solid #ff00c3;
+            transform: skewX(-30deg);
+            box-shadow: 0 0 8px rgba(255, 0, 195, 0.3);
+        }
+
+        .arrow-down {
+            width: 2px;
+            height: 30px;
+            background: #00f3ff;
+            box-shadow: 0 0 40px #00f3ff;
+            position: relative;
+        }
+        .arrow-down::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #00f3ff;
+        }
+
+        .arrow-down-magenta {
+            background: #ff00c3;
+        }
+        .arrow-down-magenta::after {
+            border-top-color: #ff00c3;
+        }
+
+        .arrow-down-purple {
+            background: #9d00ff;
+            box-shadow: 0 0 40px #9d00ff;
+        }
+        .arrow-down-purple::after {
+            border-top-color: #9d00ff;
+        }
+
+        .sub-steps-row .node:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff00c3;
+            font-size: 18px;
+        }
+
+        .chain-gap {
+            margin-bottom: 12px;
+        }    
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo"></a>
+        <nav>
+            <a href="fontpage.html">Home</a>
+            <a href="intro.html">Prologue</a>
+            <a href="objective.html">Objective</a>
+            <a href="mathodology.html" class="active">Methodology</a>
+            <a href="classification.html">Classification</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="result.html">Result</a>
+            <a href="conclution.html">Conclusion</a>
+            <a href="team.html">Team</a>
+        </nav>
+    </header>
+
+    <div class="hud-panel">
+        <div class="flow-column">
+            
+            <div class="node cyan-glow animated-border">1. Image Acquisition</div>
+            <div class="arrow-down"></div>
+            
+            <div class="preprocessing-wrapper">
+                <div class="node cyan-glow animated-border">2. Image Pre-processing</div>
+                <div class="arrow-down arrow-down-magenta"></div>
+                <div class="sub-steps-row">
+                    <div class="node magenta-glow">Atmospheric Correction</div>
+                    <div class="node magenta-glow">Geometric Correction</div>
+                    <div class="node magenta-glow">Image Clipping</div>
+                    <div class="node magenta-glow">Layer Stacking</div>
+                    <div class="stack-graphic">
+                        <div class="layer-shape"></div>
+                        <div class="layer-shape" style="border-color:#00f3ff;"></div>
+                        <div class="layer-shape"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow-down"></div>
+            
+            <div class="node cyan-glow animated-border">3. LULC Classification</div>
+            <div class="arrow-down chain-gap"></div>
+            
+            <div class="node cyan-glow animated-border">4. Accuracy Assessment</div>
+            <div class="arrow-down chain-gap"></div>
+            
+            <div class="node cyan-glow animated-border">5. Change Detection</div>
+            <div class="arrow-down chain-gap"></div>
+            
+            <div class="matrix-tab-wrapper">
+                <div class="node cyan-glow animated-border">6. Transition Matrix</div>
+                <div class="arrow-down"></div>
+                
+                <div class="matrix-links-row">
+                    <a href="KMC.xls" class="excel-direct-link" download>Kolkata</a>
+                    <a href="HMC.xlsx" class="excel-direct-link" download>Howrah</a>
+                    <a href="madhyamgram.xlsx" class="excel-direct-link" download>Madhyamgram</a>
+                    <a href="data/barasat_matrix.xlsx" class="excel-direct-link" download>Barasat</a>
+                </div>
+            </div>
+            
+            <div class="arrow-down" style="height: 45px;"></div>
+            
+            <div class="matrix-tab-wrapper" style="border-color: rgba(157, 0, 255, 0.4); background: rgba(157, 0, 255, 0.02); box-shadow: 0 0 20px rgba(157, 0, 255, 0.05);">
+                <div class="node purple-glow animated-border">7. Dematel Model</div>
+                <div class="arrow-down arrow-down-purple"></div>
+                
+                <div class="matrix-links-row">
+                    <a href="kolka_chart.html" class="scatter-html-link">Kolkata</a>
+                    <a href="how_chart.html" class="scatter-html-link">Howrah</a>
+                    <a href="madhyam_chart.html" class="scatter-html-link">Madhyamgram</a>
+                    <a href="barasat_chart.html" class="scatter-html-link">Barasat</a>
+                </div>
+            </div>
+
+            <div class="arrow-down" style="height: 45px;"></div>
+
+            <div class="row-container">
+                <div style="position: absolute; top: -20px; left: 25%; right: 25%; height: 2px; background: #9d00ff; box-shadow: 0 0 8px #9d00ff;"></div>
+                <div style="position: absolute; top: -20px; left: 25%; bottom: 10px; width: 2px; background: #9d00ff;"></div>
+                <div style="position: absolute; top: -20px; right: 25%; bottom: 10px; width: 2px; background: #9d00ff;"></div>
+
+                <div class="node purple-glow">8. Urban Expansion Analysis</div>
+                <div class="node purple-glow">9. Urban Growth Prediction</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

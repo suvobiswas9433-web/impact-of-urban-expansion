@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style></style>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>our team </title>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+    background-image: url();
+     background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+   
+}
+
+header{
+   position: fixed;
+  z-index: 500;
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+  
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+}
+
+.logo{
+    font-size: 3rem;
+    color: #00d1d1;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover{
+    transform: scale(1.1);
+}
+
+nav a{
+    font-size: 1.8rem;
+    color: rgb(4, 232, 213);
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active{
+    color: #00d1d1;
+    border-bottom: 3px solid #3ffcfc;
+}
+
+@media(max-width:995px){
+    nav{
+        position: absolute;
+        display: none;
+        top: 0;
+        right: 0;
+        width: 40%;
+        border-left: 3px solid #3ffcfc;
+        border-bottom: 3px solid #3ffcfc;
+        border-bottom-left-radius: 2rem;
+        padding: 1rem solid;
+        
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    
+        nav a {
+            font-size: 1.8rem;
+    color: rgb(4, 232, 213);
+    margin-left: 4rem;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border-bottom: 2px solid transparent;
+        }
+
+         nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.5rem solid #3ffcfc;
+    }
+}
+
+/*conclution.css*/
+
+
+
+.body{
+    font-family:"Poppins", sans-serif; 
+}
+
+@property --glow-deg {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: -90deg;
+}
+
+/* the colors don't need to be registed */
+@property --clr-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: red;
+}
+
+@property --clr-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: yellow;
+}
+
+@property --clr-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: green;
+}
+
+@property --clr-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: blue;
+}
+
+@property --clr-5 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: purple;
+}
+
+.glowing-border {
+  --gradient-glow: var(--clr-1), var(--clr-2), var(--clr-3), var(--clr-4),
+    var(--clr-5), var(--clr-1);
+
+  margin-block: 3rem;
+  padding: 10rem 10rem;
+  max-width: 150ch;
+
+  border: var(--border-width, 3px) solid transparent;
+  border-left: 0;
+  border-radius: 0 100vw 100vw 0;
+  background: linear-gradient(var(--surface, canvas) 0 0) padding-box,
+    conic-gradient(from var(--glow-deg), var(--gradient-glow)) border-box;
+
+  position: relative;
+  isolation: isolate;
+
+  animation: glow 10s infinite linear;
+}
+
+@keyframes glow {
+  100% {
+    --glow-deg: 270deg;
+  }
+}
+.heading{
+    font-size: large;
+}
+
+ .paragraph{
+    font-size: 50px;
+}
+
+.glowing-border::before,
+.glowing-border::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+
+.glowing-border::before {
+  z-index: -1;
+  background: var(--surface, canvas);
+  inset: 0.5rem;
+  scale: 1.2 1;
+  transform-origin: right;
+  filter: blur(var(--glow-size, 1rem));
+}
+
+.glowing-border::after {
+  z-index: -2;
+  inset: -1.5rem;
+  background: conic-gradient(from var(--glow-deg), var(--gradient-glow));
+  filter: blur(var(--glow-size, 2rem));
+  opacity: var(--glow-intensity, 0.125);
+}
+
+.glowing-border.right {
+  margin-inline-start: auto;
+  border-radius: 100vw 0 0 100vw;
+  border: var(--border-width,3px) solid transparent;
+  border-right: 0;
+
+  &::before {
+    transform-origin: left;
+  }
+}
+
+
+@layer general-styling {
+  * {
+    box-sizing: border-box;
+  }
+
+
+
+
+  html {
+    font-family: system-ui;
+    color-scheme: dark;
+  }
+
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+
+    /* --surface: purple; */
+
+    background: var(--surface);
+  }
+}
+</style>
+
+
+<body>
+    <header>
+        <a href="#" class="logo"></a>
+
+        <nav>
+            <a href="fontpage.html" class="active"> Home</a>
+           <a href="intro.html" >Prologue</a>
+            <a href="objective.html" >Objetive</a>
+            <a href="mathodology.html" >Methodology</a>
+            <a href="classification.html" >Classification</a>
+            <a href="analysis.html" >Analysis</a>
+             <a href="result.html" >Result</a>
+             <a href="conclution.html" >Conclusion</a>
+            <a href="team.html" >Team</a>
+        </nav>
+    </header>
+
+    </style>
+</head>
+<body>
+    <div class="glowing-border">
+<div class="heading" data-aos="fade-right" data-aos-duration="1500">
+    <h1>CONCLUSION</h1></div>
+        
+        <P class="paragraph" data-aos="fade-up" data-aos-duration="1000"><h3>
+
+The study of urban expansion and land use/land cover (LULC) dynamics in Kolkata, Howrah, Barasat, and Madhyamgram from 1995 to 2025 highlights the significant transformation of the Kolkata Metropolitan Region due to rapid urbanization and infrastructural development. Using Remote Sensing and GIS techniques, the study identifies a substantial increase in built-up areas, especially in the peripheral regions of Barasat and Madhyamgram and along the urban corridors of Kolkata and Howrah.
+
+The findings reveal that agricultural land, wetlands, vegetation cover, and open spaces have gradually decreased as a result of urban encroachment, industrial growth, transportation development, and real-estate expansion. These changes have created several environmental challenges, including wetland degradation, reduction of green spaces, urban heat island effects, drainage congestion, and increased flood vulnerability.
+
+The study demonstrates the effectiveness of geospatial technologies such as satellite imagery, NDVI, NDBI, and change detection analysis in monitoring long-term urban transformation and environmental change. The results emphasize the need for sustainable urban planning, proper land management, and conservation of ecological resources to reduce environmental degradation and ensure balanced urban growth.
+
+Overall, the research provides valuable insights into urban expansion patterns and supports future planning and policy-making for sustainable development in the Kolkata Metropolitan Region.
+</body>
+<script>
+  AOS.init();
+</script>
+</html>

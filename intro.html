@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Expansion & LULC Dynamics - Prologue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Core Reset & Design Tokens --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(11, 17, 32, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --glow-color: rgba(56, 189, 248, 0.35);
+            --accent-neon: #38bdf8;
+            --nav-glow: #00d1d1;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- Ambient Background Glows --- */
+        body {
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        body::before { top: 10%; left: -10%; }
+        body::after { bottom: 10%; right: -10%; }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 5px;
+            border: 2px solid var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-neon);
+        }
+
+        /* --- Global Layout Wrapper --- */
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Target Dynamic Navigation Bar --- */
+        header {
+            position: fixed;
+            z-index: 500;
+            min-height:px;
+           
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 60px;
+            padding: 12px 40px;
+            max-width: 1200px;
+            width: 90%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%); /* Keeps fixed bar perfectly centered */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem; /* Adjusted for sleek balancing inside the floating pill bar */
+            color: var(--nav-glow);
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: 0.5s ease;
+            text-shadow: 0 0 10px rgba(0, 209, 209, 0.3);
+        }
+
+        
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.95rem; /* Balanced for comprehensive navbar structures */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-left: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s ease;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        nav a:hover,
+        nav a.active {
+           padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.1rem solid #3ffcfc;
+        }
+
+        /* --- Content Container (Pushed safely below fixed navigation) --- */
+        .main-content {
+            max-width: 850px;
+            margin: 0 auto;
+            padding-top: 160px; /* Safe cushion area below floating navigation */
+            padding-bottom: 100px;
+        }
+
+        /* --- Header Intro Block --- */
+        .page-title-block {
+            text-align: center;
+            margin-bottom: 70px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: elegantFadeIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .prologue-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 8px;
+            color: var(--accent-neon);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: inline-block;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            line-height: 1.4;
+            color: #ffffff;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 24px;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-neon), transparent);
+            box-shadow: 0 0 8px var(--accent-neon);
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page-title-block:hover h1::after {
+            width: 200px;
+        }
+
+        /* --- Card Content --- */
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .paragraph-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-left: 3px solid rgba(56, 189, 248, 0.2);
+            padding: 40px;
+            border-radius: 4px 16px 16px 4px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            text-align: justify;
+            text-justify: inter-word;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            
+            opacity: 0;
+            transform: translateY(40px);
+            animation: elegantFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: transform 0.4s ease, border-left-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+        }
+
+        .paragraph-card:nth-child(1) { animation-delay: 0.2s; }
+        .paragraph-card:nth-child(2) { animation-delay: 0.4s; }
+        .paragraph-card:nth-child(3) { animation-delay: 0.6s; }
+        .paragraph-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .paragraph-card:hover {
+            color: var(--text-primary);
+            border-left-color: var(--accent-neon);
+            transform: translateY(-4px);
+            box-shadow: 
+                0 10px 30px -10px rgba(0, 0, 0, 0.5), 
+                0 0 20px -5px var(--glow-color);
+        }
+
+        .paragraph-card:nth-child(1)::first-letter {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            float: left;
+            margin-right: 12px;
+            line-height: 1;
+            color: var(--accent-neon);
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        /* --- Keyframe Animations --- */
+        @keyframes elegantFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 995px) {
+            header {
+                width: 95%;
+                padding: 12px 24px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                position: absolute;
+                display: none;
+                top: 70px;
+                right: 0;
+                width: 250px;
+                background: rgba(11, 17, 32, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-left: 3px solid #3ffcfc;
+                border-bottom: 3px solid #3ffcfc;
+                border-bottom-left-radius: 2rem;
+                padding: 2rem 1.5rem;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                font-size: 1.2rem;
+                margin: 1rem 0;
+                width: 100%;
+                margin-left: 0;
+            }
+
+            nav a:hover,
+            nav a.active {
+                padding-left: 10px;
+                border-bottom: none;
+                border-left: 3px solid #3ffcfc;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding-top: 140px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .paragraph-card {
+                padding: 24px;
+                font-size: 1rem;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        
+
+        <nav>
+            <a href="fontpage.html">Home</a>
+            <a href="intro.html" class="active">Prologue</a>
+            <a href="objective.html">Objective</a>
+            <a href="mathodology.html">Methodology</a>
+            <a href="classification.html">Classification</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="result.html">Result</a>
+            <a href="conclution.html">Conclusion</a>
+            <a href="team.html">Team</a>
+        </nav>
+    </header>
+
+    <div class="wrapper">
+        
+        <main class="main-content">
+            
+            <div class="page-title-block">
+                <span class="prologue-tag">Prologue</span>
+                <h1>Urban Expansion & LULC Dynamics</h1>
+            </div>
+
+            <div class="content-container">
+                
+                <div class="paragraph-card">
+                    Urban expansion is one of the major processes transforming land use and land cover (LULC) patterns in rapidly developing regions. Increasing population growth, industrialization, transportation development, and economic activities have accelerated urbanization, particularly in metropolitan and peri-urban areas. As cities expand, agricultural land, wetlands, vegetation, and open spaces are gradually converted into built-up areas, resulting in significant environmental and spatial changes.
+                </div>
+
+                <div class="paragraph-card">
+                    The Kolkata Metropolitan Region, including Kolkata, Howrah, Madhyamgram, and Barasat, has experienced rapid urban growth between 1995 and 2025. Kolkata, being a major metropolitan city, has expanded outward toward surrounding suburban regions. Improved road networks, railway connectivity, metro development, and real estate activities have intensified land transformation in these areas. Consequently, natural landscapes and agricultural lands have declined while residential, commercial, and industrial areas have increased significantly.
+                </div>
+
+                <div class="paragraph-card">
+                    These changes have created several environmental challenges such as wetland loss, reduction of green cover, urban flooding, waterlogging, and increased pressure on natural resources. Therefore, studying LULC dynamics is essential for understanding the impact of urbanization on the regional environment and planning sustainable urban development.
+                </div>
+
+                <div class="paragraph-card">
+                    The present study aims to analyze the impact of urban expansion on land use and land cover dynamics in Kolkata, Howrah, Madhyamgram, and Barasat from 1995 to 2025 using Remote Sensing and GIS techniques. The study will examine spatial-temporal changes, urban growth patterns, and environmental impacts associated with rapid urbanization.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

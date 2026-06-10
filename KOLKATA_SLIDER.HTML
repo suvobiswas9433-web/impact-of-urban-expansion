@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronological QGIS WebMap Navigator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #03080a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Header Section with Back Navigation --- */
+        header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-nav-container {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(10, 25, 30, 0.6);
+            border: 1px solid rgba(35, 247, 254, 0.2);
+            border-radius: 50%;
+            color: #23f7fe;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(35, 247, 254, 0.1);
+        }
+
+        .back-button:hover {
+            background: rgba(35, 247, 254, 0.15);
+            border-color: #23f7fe;
+            box-shadow: 0 0 15px rgba(35, 247, 254, 0.4);
+            transform: scale(1.08);
+        }
+
+        .header-text {
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: #23f7fe;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(35, 247, 254, 0.3);
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+        }
+
+        /* --- UPDATED: Panoramic Rectangular Map Frame --- */
+        .map-display-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; 
+            height: 80vh;       /* Converted from constrained square dimensions to flexible height */
+            background: rgba(5, 16, 20, 0.7);
+            border: 2px solid rgba(35, 247, 254, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 1rem auto;
+        }
+
+        /* Active Map Loading Glow Effect */
+        .map-display-container.map-loading-pulse {
+            border-color: rgba(35, 247, 254, 0.6);
+            box-shadow: 0 0 40px rgba(35, 247, 254, 0.25), 0 25px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .map-display-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            opacity: 1;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .map-display-container iframe.fade-out {
+            opacity: 0;
+        }
+
+        /* --- High-Tech Timeline Deck (7 Columns Grid Layout) --- */
+        .timeline-column-deck {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 1400px;
+            margin-top: 1rem;
+            padding: 0.5rem;
+        }
+
+        .time-column {
+            background: linear-gradient(180deg, rgba(10, 25, 30, 0.4) 0%, rgba(5, 15, 20, 0.6) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.2rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            height: 120px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Hover Column States */
+        .time-column:hover {
+            transform: translateY(-8px);
+            background: linear-gradient(180deg, rgba(15, 35, 40, 0.6) 0%, rgba(8, 25, 30, 0.8) 100%);
+            border-color: rgba(35, 247, 254, 0.3);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(35, 247, 254, 0.1);
+        }
+
+        /* Active Selected Column States */
+        .time-column.active-column {
+            background: linear-gradient(180deg, rgba(12, 42, 50, 0.8) 0%, rgba(4, 20, 26, 0.9) 100%);
+            border-color: #23f7fe;
+            box-shadow: 0 0 25px rgba(35, 247, 254, 0.25), inset 0 0 15px rgba(35, 247, 254, 0.1);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* Accent Underline Glow on Active */
+        .time-column.active-column::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            width: 40%;
+            height: 3px;
+            background: #23f7fe;
+            border-radius: 10px;
+            box-shadow: 0 0 12px #23f7fe;
+        }
+
+        /* Epoch/Interval Labels */
+        .column-epoch {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .time-column:hover .column-epoch {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .time-column.active-column .column-epoch {
+            color: #23f7fe;
+            text-shadow: 0 0 10px rgba(35, 247, 254, 0.4);
+        }
+
+        /* Status Pill Badges */
+        .status-pill {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 0.2rem 0.55rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .time-column:hover .status-pill {
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .time-column.active-column .status-pill {
+            background: rgba(35, 247, 254, 0.15);
+            color: #23f7fe;
+            border: 1px solid rgba(35, 247, 254, 0.3);
+            box-shadow: 0 0 8px rgba(35, 247, 254, 0.1);
+        }
+
+        /* --- Breakpoints for Mobile & Tablet Responsiveness --- */
+        @media (max-width: 1024px) {
+            header { justify-content: center; padding-top: 3.5rem; }
+            .back-nav-container { top: 0; transform: translateY(0); left: 50%; margin-left: -22px; }
+            .timeline-column-deck { grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+            .time-column { height: 110px; }
+            .map-display-container { height: 48vh; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            header h1 { font-size: 1.6rem; }
+            .timeline-column-deck { grid-template-columns: repeat(2, 1fr); }
+            .column-epoch { font-size: 1.1rem; }
+            .map-display-container { height: 42vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="back-nav-container">
+            <a href="result.html" class="back-button" title="Back to Previous Page">&#10140;</a> 
+            </div>
+        <div class="header-text">
+            <h1>KOLKATA</h1>
+            <p>Interactive QGIS Web LULC Time Series Map (1995 — 2025)</p>
+        </div>
+    </header>
+
+    <section class="map-display-container" id="mapWrapper">
+        <iframe id="qgisIframe" src="about:blank" allowfullscreen></iframe>
+    </section>
+
+    <nav class="timeline-column-deck">
+        <div class="time-column active-column" onclick="renderIntervalMap('1995', this)">
+            <span class="status-pill">Active</span>
+            <div class="column-epoch">1995</div>
+        </div>
+        <div class="time-column" onclick="renderIntervalMap('2001', this)">
+            <span class="status-pill">Hold</span>
+            <div class="column-epoch">2001</div>
+        </div>
+        <div class="time-column" onclick="renderIntervalMap('2006', this)">
+            <span class="status-pill">Hold</span>
+            <div class="column-epoch">2006</div>
+        </div>
+        <div class="time-column" onclick="renderIntervalMap('2011', this)">
+            <span class="status-pill">Hold</span>
+            <div class="column-epoch">2011</div>
+        </div>
+        <div class="time-column" onclick="renderIntervalMap('2015', this)">
+            <span class="status-pill">Hold</span>
+            <div class="column-epoch">2015</div>
+        </div>
+        <div class="time-column" onclick="renderIntervalMap('2021', this)">
+            <span class="status-pill">Hold</span>
+            <div class="column-epoch">2021</div>
+        </div>
+        <div class="time-column" onclick="renderIntervalMap('2025', this)">
+            <span class="status-pill">Hold</span>
+            <div class="column-epoch">2025</div>
+        </div>
+    </nav>
+
+    <script>
+        // =========================================================================
+        // LINK YOUR OWN QGIS WEB MAP DIRECTORIES HERE:
+        // Update paths within quotes below to align with your QGIS2Web folder naming structure.
+        // =========================================================================
+       const mapUrlPool = {
+            '1995': '1995_KOLKATA/index.html', 
+            '2001': '2001_KOLKATA/index.html',
+            '2006': '2006_KOLKATA/index.html',
+            '2011': '2010_KOLKATA/index.html',
+            '2015': '2015_KOLKATA/index.html',
+            '2021': '2021_KOLKATA/index.html',
+            '2025': '2025_KOLKATA/index.html' // Replace with your final map export target folder
+        };
+
+        // Customise arrow direction orientation cleanly to indicate moving left backward
+        document.querySelector('.back-button').style.transform = 'rotate(180deg)';
+
+        function renderIntervalMap(intervalKey, selectedElement) {
+            const iframe = document.getElementById('qgisIframe');
+            const wrapper = document.getElementById('mapWrapper');
+            
+            const columns = document.querySelectorAll('.time-column');
+            columns.forEach(col => {
+                col.classList.remove('active-column');
+                col.querySelector('.status-pill').innerText = 'Hold';
+            });
+            
+            selectedElement.classList.add('active-column');
+            selectedElement.querySelector('.status-pill').innerText = 'Active';
+
+            // Fire UI transition layout animation states
+            wrapper.classList.add('map-loading-pulse');
+            iframe.classList.add('fade-out');
+
+            setTimeout(() => {
+                iframe.src = mapUrlPool[intervalKey];
+                
+                iframe.onload = () => {
+                    iframe.classList.remove('fade-out');
+                    setTimeout(() => {
+                        wrapper.classList.remove('map-loading-pulse');
+                    }, 400);
+                };
+            }, 300);
+        }
+
+        window.onload = function() {
+            const initialActiveColumn = document.querySelector('.time-column');
+            renderIntervalMap('1995', initialActiveColumn);
+        };
+    </script>
+</body>
+</html>

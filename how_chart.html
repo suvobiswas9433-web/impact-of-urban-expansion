@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>DEMATEL Model - Landuse and Landcover Dynamics</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            font-size: 62.5%;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url('fullmoon.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 4rem 2rem;
+        }
+
+        /* --- Dematel Dashboard Layout Structure --- */
+        .dashboard-container {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(10, 25, 30, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative; /* Added to position the return button accurately */
+        }
+
+        /* Return Action Link Styling Rules */
+        .back-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .back-nav-link i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .back-nav-link:hover {
+            color: #23f7fe;
+            text-shadow: 0 0 8px rgba(35, 247, 254, 0.4);
+        }
+
+        .back-nav-link:hover i {
+            transform: translateX(-4px);
+        }
+
+        .dashboard-container h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #23f7fe;
+            letter-spacing: 1px;
+        }
+
+        /* Chronological Year Interval Navigation Switches */
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(35, 247, 254, 0.2);
+            color: #23f7fe;
+            border-color: #23f7fe;
+        }
+
+        .tab-btn.active-tab {
+            background: #23f7fe;
+            color: black;
+            border-color: #23f7fe;
+            box-shadow: 0 0 15px rgba(35, 247, 254, 0.4);
+        }
+
+        /* Scatter Chart Rendering Canvas Window Frame Wrapper */
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Responsive UI Framework Adaptability Rules */
+        @media(max-width: 995px) {
+            .chart-wrapper { height: 350px; }
+            .dashboard-container h2 { font-size: 2.4rem; }
+            .tab-btn { padding: 0.8rem 1.8rem; font-size: 1.4rem; }
+            .back-nav-link { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="dematel-section">
+        <div class="dashboard-container">
+            <a href="mathodology.html" class="back-nav-link">
+                <i class="fa-solid fa-arrow-left"></i> Return to Previous Page
+            </a>
+
+            <h2>HOWRAH</h2>
+            
+            <div class="tabs-header">
+                <button class="tab-btn active-tab" onclick="switchYearTab('1995-01', this)">1995-01</button>
+                <button class="tab-btn" onclick="switchYearTab('2001-06', this)">2001-06</button>
+                <button class="tab-btn" onclick="switchYearTab('2006-11', this)">2006-11</button>
+                <button class="tab-btn" onclick="switchYearTab('2011-16', this)">2011-16</button>
+                <button class="tab-btn" onclick="switchYearTab('2016-21', this)">2016-21</button>
+                <button class="tab-btn" onclick="switchYearTab('2021-25', this)">2021-25</button>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="dematelScatterChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- Chronological DEMATEL Prominence (R+C) vs Relation (R-C) Datasets ---
+        const yearDataPool = {
+            '1995-01': [
+                { x:0.574927474 , y:  0.110640596, label: 'HSP' },
+                { x:0.427729999  , y:0.059560185 , label: 'BARE' },
+                { x:0.700113788,     y: -0.0492441, label: 'URBAN' },
+                { x:0.921489125 , y: -0.069591938, label: 'WATER' },
+                { x:1.006578958 , y:-0.051364743, label: 'SRUBS' }
+            ],
+            '2001-06': [
+                { x:    0.708988272, y: 0.090832067, label: 'HSP' },     
+
+
+
+                { x:1.038166141, y:0.010585401, label: 'BARE' },
+                { x:0.787756275, y: 0.140671434, label: 'URBAN' },
+                { x:0.878178713, y: -0.280921615, label: 'WATER' },
+                { x: 0.661082072, y: 0.038832714, label: 'SRUBS' }
+            ],
+            '2006-11': [
+                { x: 0.717708613, y: 0.006013691, label: 'HSP' },
+                { x: 0.534374974, y: -0.081019344, label: 'BARE' },
+                { x: 1.05482985, y:-0.042074487, label: 'URBAN' },
+                { x: 0.878056738, y: -0.082566021, label: 'WATER' },
+                { x: 0.482824981, y: 0.199646161, label: 'SRUBS' }
+            ],
+            '2011-16': [
+                { x: 1.144461654, y:   0.12776516, label: 'HSP' },      
+                { x:0.56125351, y: -0.353861265, label: 'BARE' },
+                { x: 0.492102742, y:0.131925207, label: 'URBAN' },
+                { x: 1.064009487, y:-0.128013579, label: 'WATER' },
+                { x:0.629969823, y: 0.222184478, label: 'SRUBS' }
+            ],
+            '2016-21': [
+                { x: 0.944812749, y: -0.250697374, label: 'SHP' },
+                { x: 0.741329461, y: 0.005217304, label: 'BARE' },
+                { x: 0.710154051, y: 0.148342523, label: 'URBAN' },
+                { x: 0.907881779, y: -0.105965373, label: 'WATER' },
+                { x:0.833901711, y:0.203102921, label: 'SRUBS ' }
+            ],
+            '2021-25': [
+                { x: 0.838980149, y: 0.103231274, label: 'HSP' },
+
+                { x:0.651849986, y: 0.103884173, label: 'BARE' },
+                { x:0.782178375, y:-0.217673755, label: 'URBAN' },
+                { x: 0.684150532, y: 0.073206616, label: 'WATER' },
+                { x: 0.961750817, y:-0.062648308, label: 'SRUBS' }
+            ]
+        };
+
+        let currentChartInstance = null;
+
+        // Interactive Period Filtering & Plot Rendering Engine 
+        function switchYearTab(yearInterval, element) {
+            // Modify active tab component indicator highlights
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab'));
+            element.classList.add('active-tab');
+
+            const ctx = document.getElementById('dematelScatterChart').getContext('2d');
+            
+            // Wipe canvas elements clean before structure rebuilding initialization
+            if (currentChartInstance) {
+                currentChartInstance.destroy();
+            }
+
+            const pointsDataset = yearDataPool[yearInterval];
+
+            // Setup fresh metrics configurations variables maps
+            currentChartInstance = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: `${yearInterval} Dynamics Indicators`,
+                        data: pointsDataset,
+                        backgroundColor: '#23f7fe',
+                        borderColor: '#00d1d1',
+                        pointRadius: 8,
+                        pointHoverRadius: 12
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Prominence axis (R + C)', color: '#fff', font: { size: 14 } },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#fff' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Relation axis (R - C)', color: '#fff', font: { size: 14 } },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#fff' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const dataItem = pointsDataset[context.dataIndex];
+                                    return `${dataItem.label}: (Prominence: ${context.parsed.x}, Relation: ${context.parsed.y})`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize display configuration layout rules directly upon initial view paint loop operations
+        window.onload = function() {
+            switchYearTab('1995-01', document.querySelector('.tab-btn'));
+        };
+    </script>
+</body>
+</html>

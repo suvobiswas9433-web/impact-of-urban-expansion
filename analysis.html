@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Expansion Analysis Dashboard</title>
+    <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+    background-image: url(fontpage.png);
+     background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+   
+}
+
+header{
+   position: fixed;
+  z-index: 500;
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+  
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+}
+
+.logo{
+    font-size: 3rem;
+    color: #00d1d1;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover{
+    transform: scale(1.1);
+}
+
+nav a{
+    font-size: 1.8rem;
+    color: white;
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active{
+    color: #00d1d1;
+    border-bottom: 3px solid #3ffcfc;
+}
+
+@media(max-width:995px){
+    nav{
+        position: absolute;
+        display: none;
+        top: 0;
+        right: 0;
+        width: 40%;
+        border-left: 3px solid #3ffcfc;
+        border-bottom: 3px solid #3ffcfc;
+        border-bottom-left-radius: 2rem;
+        padding: 1rem solid;
+        
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    nav a{
+         font-size: 1.8rem;
+    color: rgb(4, 232, 213);
+    margin-left: 4rem;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+    }
+
+    nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.1rem solid #3ffcfc;
+    }
+
+
+section{
+    min-height: 100vh;
+    padding: 5rem 9% 5rem;
+}
+
+        /* objective.css */
+        body {
+            background-color: #030a16;
+            background-image: 
+                radial-gradient(at 50% 0%, rgba(0, 168, 204, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(142, 68, 173, 0.1) 0px, transparent 40%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 150vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- THE ANIMATED BORDER CONTAINER --- */
+        .animated-border-box {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            background: rgba(5, 15, 30, 0.85);
+            border-radius: 16px;
+            top: 95px;
+            padding: 40px 30px;
+            box-sizing: border-box;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 242, 254, 0.05);
+            overflow: hidden;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        /* Futuristic Corner Accents via Pseudo-elements */
+        .animated-border-box::before, .animated-border-box::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 3px solid transparent;
+            z-index: 2;
+            pointer-events: none;
+        }
+        /* Top-Left and Bottom-Right Tech Corners */
+        .animated-border-box::before {
+            top: 0; left: 0;
+            border-top-color: #00f2fe;
+            border-left-color: #00f2fe;
+            border-radius: 16px 0 0 0;
+        }
+        .animated-border-box::after {
+            bottom: 0; right: 0;
+            border-bottom-color: #9b51e0;
+            border-right-color: #9b51e0;
+            border-radius: 0 0 16px 0;
+        }
+
+        /* Continuous Glowing Animated Border Line */
+        .border-glow-line {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 16px;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+        .border-glow-line::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, #00f2fe, #4facfe, #00f2fe, transparent 40%, transparent, #9b51e0, #e0c3fc, #9b51e0, transparent 90%);
+            animation: rotateGlow 8s linear infinite;
+            z-index: -1;
+        }
+        /* Inner mask to keep the glow only on the border edge */
+        .inner-mask {
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            background: #050f1e;
+            border-radius: 13px;
+            z-index: 1;
+        }
+
+        /* --- CONTENT LAYOUT --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 3; /* Places text safely above background animations */
+        }
+
+        /* Header Styling */
+        .header-container {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+        .header-title {
+            font-size: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff 30%, #00f2fe 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            position: relative;
+            padding: 0 30px;
+        }
+        /* Cyberpunk Title Accent Underlines */
+        .header-title::before, .header-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            height: 3px;
+            background: linear-gradient(90deg, #00f2fe, transparent);
+        }
+        .header-title::before { left: 0; width: 45%; }
+        .header-title::after { right: 0; width: 45%; background: linear-gradient(270deg, #9b51e0, transparent); }
+
+        /* Main Flex Grid: Timeline Left, Data Right */
+        .dashboard-grid {
+            display: flex;
+            gap: 50px;
+            height: auto;
+        }
+
+        /* Left Side: Timeline Column */
+        .timeline-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            position: relative;
+            min-width: 80px;
+            
+        }
+        /* Vertical Line with Gradient */
+        .timeline-col::after {
+            content: '';
+            position: absolute;
+            top: 15px; bottom: 15px; left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, #00f2fe, #4facfe, #9b51e0);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        .time-node {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #a0aec0;
+            background: #050f1e;
+            padding: 4px 8px;
+            border-radius: 6px;
+            z-index: 2;
+            transition: color 0.3s;
+        }
+        .time-node:hover, .time-node.active {
+            color: #00f2fe;
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Right Side: Metrics and Text Column */
+        .data-col {
+            flex: 1;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #00f2fe;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+        }
+        .section-title.purple-theme {
+            color: #b76eff;
+            margin-top: 30px;
+        }
+
+        /* Multi-column grid for standard analysis points */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+            
+        }
+
+        /* List Items styling */
+        .metric-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 2rem;
+            line-height: 1.4;
+            color: #e2e8f0;
+            
+        }
+        .metric-item::before {
+            content: '•';
+            color: #00f2fe;
+            font-size: 2rem;
+            line-height: 1.4;
+        }
+        .purple-theme .metric-item::before {
+            color: #b76eff;
+        }
+
+        /* Example Sub-block Styling */
+        .example-block {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid #ff9f43;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 15px;
+        }
+        .example-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff9f43;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+        .example-item {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+           
+        }
+        .example-item:last-child { margin-bottom: 0; }
+        .example-item::before {
+            content: '→';
+            color: #ff9f43;
+            font-weight: bold;
+        }
+
+        /* Keyframe Animations */
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive design adjustments for mobile screens */
+        @media (max-width: 650px) {
+            .dashboard-grid { flex-direction: column; }
+            .timeline-col { flex-direction: row; min-width: auto; padding: 10px 0 20px 0; }
+            .timeline-col::after { top: 50%; left: 0; right: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+            .analysis-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+                <header>
+        <a href="#" class="logo"></a>
+
+        <nav>
+            <a href="fontpage.html" class="active"> Home</a>
+            <a href="intro.html" >Prologue</a>
+            <a href="objective.html" >Objetive</a>
+            <a href="mathodology.html" >Methodology</a>
+            <a href="classification.html" >Classification</a>
+            <a href="analysis.html" >Analysis</a>
+             <a href="result.html" >Result</a>
+             <a href="conclution.html" >Conclusion</a>
+            <a href="team.html" >Team</a>
+        </nav>
+    </header>
+
+
+
+    <!-- Main Outer Wrapper with Animated Gradient Border Loop -->
+    <div class="animated-border-box">
+        <div class="border-glow-line"></div>
+        <div class="inner-mask"></div>
+        
+        <!-- Document Content Layout -->
+        <div class="content-wrapper">
+            
+            <!-- Dashboard Title Header -->
+            <div class="header-container">
+                <h1 class="header-title">Analysis</h1>
+            </div>
+
+            <!-- Two-Column Main Panel Display -->
+            <div class="dashboard-grid">
+                <!-- Time-Step Metric Scale Track -->
+                <div class="timeline-col">
+                    <span class="time-node">1995</span>
+                    <span class="time-node">2000</span>
+                    <span class="time-node">2005</span>
+                    <span class="time-node">2010</span>
+                    <span class="time-node">2015</span>
+                    <span class="time-node">2020</span>
+                    <span class="time-node active">2025</span>
+                </div>
+
+                <!-- Primary Data and Breakdown Core Box -->
+                <div class="data-col">
+                    
+                    <!-- Environmental Impact Target Variables -->
+                    <h2 class="section-title">Analyze:</h2>
+                    <div class="analysis-grid">
+                        <div class="metric-item">Increase in built-up area</div>
+                        <div class="metric-item">Decrease in agricultural land</div>
+                        <div class="metric-item">Loss of wetlands/vegetation</div>
+                        <div class="metric-item">Expansion along roads and transport corridors</div>
+                        <div class="metric-item">Loss of green cover</div>
+                        <div class="metric-item">Wetland shrinkage</div>
+                        <div class="metric-item">Increase in impervious surfaces</div>
+                        <div class="metric-item">Flood vulnerability</div>
+                        <div class="metric-item">Urban heat island effect</div>
+                        <div class="metric-item">Waterlogging issues</div>
+                    </div>
+
+                    <!-- Macro Morphological Patterns Area -->
+                    <h1 class="section-title purple-theme">Urban Expansion Analysis</h1>
+                    <div class="analysis-grid purple-theme">
+                        <div class="metric-item">Direction of urban growth</div>
+                        <div class="metric-item">Compact vs scattered development</div>
+                        <div class="metric-item">Peripheral urbanization</div>
+                    </div>
+
+                    <!-- Case Study Regional Highlight Box -->
+                    <div class="example-block">
+                        <div class="example-title">Example Focus:</div>
+                        <div class="example-item">Kolkata expanding toward New Town–Barasat belt</div>
+                        <div class="example-item">Madhyamgram becoming suburban residential zone</div>
+                        <div class="example-item">Howrah industrial and transport-based growth</div>
+                    </div>
+
+                </div>
+            </div> <!-- End Dashboard Grid -->
+
+        </div>
+    </div>
+
+</body>
+</html>

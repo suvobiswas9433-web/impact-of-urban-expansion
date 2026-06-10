@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <link rel="stylesheet" href="STYLE.CSS">
+    <title>MADHYAMGRAM</title>
+
+</head>
+
+<style>
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+
+body{
+    width: 100%;
+    height: 50vh;
+    overflow-x: hidden;
+    background-image: url(galaxy.intro.png);
+     background-size: cover;
+    background-position: center;
+    display: fixed;
+    justify-content: center;
+    flex-direction: column;
+   
+}
+
+header{
+   position: fixed;
+  z-index: 500;
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+  
+   background: rgba(225, 225, 225, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 14px 30px;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 10px;
+    left: 100px;
+     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    inset: 0 1px 30px rgba(255, 255, 255, 0.1);
+    width: 80%;
+    margin: 20px;  /* centers navbar */
+    
+}
+
+.logo{
+    font-size: 3rem;
+    color: #00d1d1;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover{
+    transform: scale(1.1);
+}
+
+nav a{
+    font-size: 1.8rem;
+    color: rgb(4, 232, 213);
+    margin-left: 4rem;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active{
+    padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.1rem solid #3ffcfc;
+}
+
+@media(max-width:995px){
+    nav{
+        position: absolute;
+        display: none;
+        top: 0;
+        right: 0;
+        width: 40%;
+        border-left: 3px solid #3ffcfc;
+        border-bottom: 3px solid #3ffcfc;
+        border-bottom-left-radius: 2rem;
+        padding: 1rem solid;
+        
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    nav a{
+        display: block;
+        font-size: 2rem;
+        margin: 3rem 0;
+    }
+
+    nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.5rem solid #3ffcfc;
+    }
+}
+
+
+  /* layout.css*/
+body {
+  background-color: #0d0e15;
+  color: #fff;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150vh;
+  margin: 0;
+}
+
+.diagram-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+
+
+/* --- NODE STYLING --- */
+.node {
+  background: #161722;
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 140px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.node h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: #8ec5fc;
+  text-align: center;
+  align-items: center;
+}
+
+.node p {
+  margin: 0;
+  font-size: 13px;
+  color: #a0a5c0;
+}
+
+/* --- THE GLOWING BORDER EFFECT FOR NODES --- */
+.glow-card {
+  border: 1px solid rgba(142, 197, 252, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Optional: Make the nodes glow stronger when hovered */
+.glow-card:hover {
+  border-color: #8ec5fc;
+  box-shadow: 0 20px 30px rgba(142, 197, 252, 0.4);
+  transform: translateY(-2px);
+}
+
+/* --- CONNECTOR LINES --- */
+.connector-line {
+  position: relative;
+  width: 100px;  /* Length of the connection */
+  height: 4px;   /* Thickness of the wire */
+  background: rgba(255, 255, 255, 0.1); /* The "dim" idle wire */
+  overflow: hidden;
+}
+
+/* --- THE ANIMATED GLOW PULSE --- */
+.glow-pulse {
+  position: absolute;
+  top: 0;
+  left: -100%; /* Start completely off-screen to the left */
+  width: 80px; /* Length of the light beam */
+  height: 100%;
+  /* A gradient that fades out on both sides, with a bright white/cyan center */
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #8ec5fc,
+    #ffffff,
+    #8ec5fc,
+    transparent
+  );
+  /* Apply the infinite moving animation */
+  animation: dataFlow 2s linear infinite;
+  filter: drop-shadow(0 0 6px #8ec5fc); /* Gives it a neon light emission */
+}
+
+/* Offset the second line's animation so they don't pulse at the exact same fraction of a second */
+.connector-line:nth-of-type(2) .glow-pulse {
+  animation-delay: 0.7s;
+}
+
+/* --- ANIMATION KEYFRAMES --- */
+@keyframes dataFlow {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%; /* Shoots all the way past the right side */
+  }
+}
+</style>
+
+
+<body>
+
+ <header>
+        <a href="#" class="logo"></a>
+
+        <nav>
+            <a href="fontpage.html" class="active"> Home</a>
+            <a href="intro.html" >Prologue</a>
+            <a href="objective.html" >Objetive</a>
+            <a href="mathodology.html" >Methodology</a>
+            <a href="classification.html" >Classification</a>
+            <a href="analysis.html" >Analysis</a>
+             <a href="result.html" >Result</a>
+             <a href="conclution.html" >Conclusion</a>
+            <a href="team.html" >Team</a>
+            
+            
+            
+        </nav>
+    </header>
+
+
+<div class="diagram-container vertical">
+  
+  <div class="node glow-card">
+    <a href="KOLKATA_class.html" class="active"> <h3>KOLKATA MUNICIPALITY</h3></a>
+    <p></p>
+  </div>
+  
+
+  <div class="connector-line vertical">
+    <div class="glow-pulse"></div>
+  </div>
+  <div class="node glow-card">
+     <a href="HOWRAH_cla.html" class="active"> <h3>HOWRAH MUNICIPALITY</h3></a>
+    <p></p>
+  </div>
+
+  <div class="connector-line vertical">
+     <div class="glow-pulse"></div></a>
+  </div>
+
+  <div class="node glow-card">
+     <a href="Mdhyam_class.html" class="active"> <h3>MADHYAMGRAM</h3></a>
+    <p></p>
+  </div>
+  <div class="connector-line vertical">
+    <div class="glow-pulse"></div>
+  </div>
+
+  <div class="node glow-card">
+     <a href="barasat_class.html" class="active"> <h3>BARASAT</h3></a>
+    <p></p>
+  </div>
+
+  
+</div> 
+</div>
+</body>
+</html>
